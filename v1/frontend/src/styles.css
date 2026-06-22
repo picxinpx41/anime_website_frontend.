@@ -1,0 +1,786 @@
+/* GLOBAL */
+* {
+    box-sizing: border-box;
+  }
+  
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0f0f0f;
+    color: white;
+    overflow-x: hidden;
+  }
+  
+  /* CONTAINER */
+  .container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+  /* ================= NAVBAR ================= */
+  .navbar {
+    position: fixed; /* 👈 important */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px; /* 👈 fixed height */
+    background: black;
+    padding: 0 16px; /* 👈 vertical padding hata diya */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+  }
+  
+  /* ================= SIDEBAR ================= */
+  .sidebar {
+    position: fixed;
+    top: 60px; /* 👈 navbar ke niche */
+    left: 0;
+    width: 250px;
+    height: calc(100vh - 60px); /* 👈 exact match */
+    background: #111;
+    padding: 10px 20px 20px 20px;
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+    z-index: 900;
+  }
+  
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  
+  .sidebar ul {
+    margin: 0; /* 👈 remove top gap */
+    padding: 0; /* 👈 remove left space */
+    list-style: none; /* 👈 bullets remove */
+  }
+  
+  /* ================= OVERLAY ================= */
+  .overlay {
+    position: fixed;
+    top: 60px; /* 👈 navbar ke niche */
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 60px); /* 👈 exact match */
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 800;
+  }
+  
+  /* ================= BODY FIX ================= */
+  body {
+    margin: 0;
+    padding-top: 60px; /* 👈 content navbar ke niche shift */
+  }
+  /* ================= SEARCH ================= */
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #1a1a1a;
+    padding: 6px 12px;
+    border-radius: 25px;
+    animation: searchSlide 0.4s ease;
+  }
+  
+  @keyframes searchSlide {
+    from {
+      transform: translateX(50px);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+  
+  .yellow {
+    transition: 0.4s;
+    color: red;
+  }
+  
+  .yellow:hover {
+    transform: rotate(180deg) scale(1.2);
+    color: red;
+  }
+  
+  .search-box .icon {
+    transition: 0.4s;
+  }
+  
+  .search-box .icon:hover {
+    transform: rotateY(180deg);
+  }
+  
+  .search-box input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    width: 120px;
+    transition: 0.3s;
+  }
+  
+  .search-box input:focus {
+    width: 180px;
+  }
+  /*===============search box suggestions==========*/
+  .search-box {
+    position: relative;
+  }
+  
+  .suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #222; /* 🔥 lighter dark */
+    border-radius: 10px;
+    margin-top: 6px;
+    z-index: 9999;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+  }
+  
+  .suggest-item {
+    padding: 12px;
+    cursor: pointer;
+    border-bottom: 1px solid #333;
+    color: #eee; /* 🔥 light text */
+    font-size: 14px;
+    transition: all 0.2s ease;
+  }
+  
+  .suggest-item:hover {
+    background: #ff3c3c; /* 🔥 red highlight */
+    color: white;
+  }
+  .yellow {
+    transition: 0.4s;
+    color: red;
+  }
+  
+  .yellow:hover {
+    transform: rotate(180deg) scale(1.2);
+    color: red;
+  }
+  
+  .search-box .icon {
+    transition: 0.4s;
+  }
+  
+  .search-box .icon:hover {
+    transform: rotateY(180deg);
+  }
+  
+  .search-box input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    width: 120px;
+    transition: 0.3s;
+  }
+  
+  .search-box input:focus {
+    width: 180px;
+  }
+  
+  .highlight {
+    color: #ff3b3b;
+    font-weight: 600;
+  }
+  
+  /* ================= NOTICE (YELLOW BANNER) ================= */
+  .notice {
+    background: linear-gradient(90deg, #ff6a6a, #ff2e2e);
+    color: white;
+    padding: 12px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    animation: slideBanner 0.8s ease;
+    box-shadow: 0 0 8px rgba(255, 0, 0, 0.5);
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.6);
+  }
+  @keyframes slideBanner {
+    from {
+      transform: translateY(-20px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  
+  /* ================= SECTION ================= */
+  .section-title {
+    background: #1a1a1a;
+    padding: 10px;
+    font-size: 14px;
+    color: red;
+    border-left: 4px solid red;
+    margin-top: 10px;
+  }
+  
+  /* ================= GRID ================= */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+    padding: 15px;
+  }
+  
+  /* ================= CARD ================= */
+  .card {
+    background: #1a1a1a;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+    transition: 0.3s ease;
+  }
+  
+  .card:hover {
+    opacity: 1 !important;
+    filter: brightness(1);
+    z-index: 2;
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.4);
+  }
+  
+  .card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, rgba(255, 0, 0, 0.25), transparent 70%);
+    opacity: 0;
+    transition: 0.4s;
+  }
+  
+  .card:hover::after {
+    opacity: 1;
+  }
+  
+  .card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+      120deg,
+      transparent,
+      rgba(255, 255, 255, 0.25),
+      transparent
+    );
+    transform: skewX(-20deg);
+  }
+  
+  .card:hover::before {
+    left: 120%;
+    transition: 0.6s;
+  }
+  
+  .img-box img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: 0.4s;
+  }
+  
+  .card:hover img {
+    transform: scale(1.1);
+  }
+  
+  .badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: red;
+    padding: 2px 6px;
+    font-size: 12px;
+  }
+  
+  .card h3 {
+    font-size: 14px;
+    padding: 10px;
+    transition: 0.3s;
+  }
+  
+  .card:hover h3 {
+    color: red;
+  }
+  
+  /* ================= POPULAR LIST ================= */
+  .list {
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .list-item {
+    display: flex;
+    gap: 10px;
+    padding: 8px 10px;
+    align-items: center;
+    cursor: pointer;
+    width: 100%;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    transition: 0.3s;
+    position: relative;
+  }
+  
+  .list-item img {
+    width: 60px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 5px;
+  }
+  /* 🔥 hover background */
+  .list-item:hover {
+    background: #1a1a1a;
+    transform: translateX(5px);
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.4);
+  }
+  
+  /* 🔥 red glow effect */
+  .list-item::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 0, 0, 0.08),
+      transparent
+    );
+    opacity: 0;
+    transition: 0.3s;
+  }
+  
+  .list-item:hover::after {
+    opacity: 1;
+  }
+  
+  /* 🔥 text red on hover */
+  .list-item:hover h4 {
+    color: #ff4d4d;
+  }
+  /* ==============================WATCH PAGE=============================== */
+  .watch-page {
+    background: #0d0d0d;
+    color: white;
+    font-family: Arial;
+  }
+  
+  /* VIDEO */
+  .video-container {
+    width: 100%;
+    background: black;
+  }
+  
+  .video-wrapper {
+    max-width: 900px; /* 👈 size control */
+    margin: 20px auto; /* center */
+    border-radius: 10px;
+    overflow: hidden;
+    background: black;
+  }
+  
+  .video-wrapper video {
+    width: 100%;
+    height: auto;
+  }
+  
+  /* CONTROLS */
+  .controls {
+    display: flex;
+    gap: 15px;
+    padding: 10px;
+    font-size: 13px;
+    border-bottom: 1px solid #222;
+  }
+  
+  .controls b {
+    color: #4caf50;
+  }
+  
+  /* INFO */
+  .info {
+    text-align: center;
+    padding: 15px;
+  }
+  
+  .info h3 {
+    color: #00ffcc;
+  }
+  
+  .small {
+    font-size: 12px;
+    color: #aaa;
+  }
+  
+  .tag {
+    background: #00ffcc;
+    color: black;
+    padding: 3px 6px;
+    font-size: 12px;
+  }
+  
+  /* EPISODES */
+  .episode-section {
+    padding: 10px;
+  }
+  
+  .episode-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  
+  .episode-header input {
+    background: #111;
+    border: 1px solid #333;
+    color: white;
+    padding: 5px;
+  }
+  
+  /* LIST */
+  .episode-list {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .episode {
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    border-bottom: 1px solid #222;
+  }
+  
+  .episode.active {
+    background: #3a2f5c;
+  }
+  
+  /* WATCH PAGE */
+  
+  .watch-page {
+    background: #0b0b0b;
+    color: white;
+  }
+  
+  /* VIDEO */
+  .video-container {
+    background: black;
+  }
+  
+  /* CONTROL BAR */
+  .control-bar {
+    display: flex;
+    gap: 15px;
+    padding: 10px;
+    font-size: 13px;
+    border-bottom: 1px solid #222;
+  }
+  
+  .episode-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 15px 0;
+    gap: 10px;
+  }
+  
+  /* side buttons */
+  .nav-btn {
+    flex: 1;
+    padding: 10px;
+    background: #111;
+    color: #aaa;
+    border: 1px solid #222;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  
+  /* 🔥 HOVER RED */
+  .nav-btn:hover {
+    background: linear-gradient(90deg, #ff4d4d, #ff0000);
+    color: white;
+    border-color: red;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+    transform: translateY(-2px);
+  }
+  /* center button */
+  .all-btn {
+    flex: 1.5;
+    padding: 10px;
+    background: black; /* blue */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  
+  /* INFO */
+  .watch-info {
+    text-align: center;
+    padding: 15px;
+  }
+  
+  .desc {
+    font-size: 12px;
+    color: #aaa;
+  }
+  
+  /* EPISODES */
+  .episode-section {
+    padding: 10px;
+  }
+  
+  .episode-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  
+  .episode-header input {
+    background: #111;
+    border: 1px solid #333;
+    color: white;
+    padding: 5px;
+  }
+  
+  /* LIST */
+  .episode-list {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .episode-item {
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    border-bottom: 1px solid #222;
+  }
+  
+  .episode-item.active {
+    background: linear-gradient(90deg, #ff4d4d, #ff0000);
+    color: white;
+    border-radius: 6px;
+  }
+  
+  .ep-num {
+    color: white;
+    padding-top: 16px;
+    font-weight: bold;
+    text-shadow: 0 0 6px rgba(255, 0, 0, 0.4);
+  }
+  
+  .episode-item:hover .ep-num {
+    color: #ff0000;
+  }
+  
+  /*================double tab===============*/
+  
+  .video-wrapper {
+    position: relative;
+  }
+  
+  /* LEFT & RIGHT zones */
+  .tap-zone {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: calc(100% - 80px); /* 👈 controls ke liye space */
+    z-index: 2;
+    pointer-events: auto;
+  }
+  
+  /* LEFT */
+  .tap-zone.left {
+    left: 0;
+  }
+  
+  /* RIGHT */
+  .tap-zone.right {
+    right: 0;
+  }
+  
+  /*========================= SEASON PAGE FIXED ======================*/
+  .season-btn {
+    background: linear-gradient(90deg, #ff4d4d, #ff0000);
+    color: white;
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  
+  .season-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 8px rgba(255, 0, 0, 0.6);
+  }
+  .season-page {
+    background: #0d0d0d;
+    color: white;
+  }
+  
+  /* TOP BAR */
+  .season-top {
+    background: linear-gradient(90deg, #ff6a6a, #ff2e2e);
+    color: white;
+    padding: 12px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    animation: slideBanner 0.8s ease;
+    box-shadow: 0 0 8px rgba(255, 0, 0, 0.5);
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.6);
+  }
+  
+  /* BODY */
+  .season-body {
+    display: flex;
+    gap: 15px;
+    padding: 15px;
+  }
+  
+  .season-poster {
+    width: 250px; /* ya jo size chahiye */
+    height: 350px;
+    object-fit: cover; /* 🔥 IMPORTANT */
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+    transition: 0.3s;
+  }
+  
+  @media (max-width: 768px) {
+    .season-body {
+      flex-direction: column; /* 🔥 main fix */
+      align-items: center;
+    }
+  
+    .season-poster {
+      width: 90%;
+      height: auto;
+    }
+  
+    .season-text {
+      width: 100%;
+      margin-top: 10px;
+    }
+  
+    .season-text h2 {
+      font-size: 14px;
+    }
+  
+    .desc {
+      font-size: 12px;
+    }
+  }
+  .season-poster:hover {
+    transform: scale(1.05);
+  }
+  
+  .season-text h2 {
+    color: #ff4d4d;
+    font-size: 16px;
+  }
+  
+  .label {
+    color: #00ffcc;
+  }
+  
+  .desc {
+    color: #ddd;
+    font-size: 13px;
+  }
+  
+  /* EPISODE */
+  .episode-block {
+    padding: 15px;
+  }
+  
+  .episode-block h3 {
+    color: #ff4d4d;
+  }
+  
+  .line {
+    height: 1px;
+    background: #222;
+    margin: 10px 0;
+  }
+  
+  .episode-range {
+    color: #ff4d4d;
+  }
+  
+  /* BUTTON */
+  .comment-btn {
+    margin: 20px auto;
+    width: 200px;
+    text-align: center;
+    background: linear-gradient(90deg, #ff4d4d, #ff0000);
+    color: black;
+    padding: 12px;
+    border-radius: 25px;
+    font-weight: bold;
+  }
+  
+  /* FOOTER */
+  .footer {
+    width: 100%;
+    text-align: center;
+    padding: 40px 10px;
+    margin-top: 40px;
+  
+    background: linear-gradient(to top, #1a0000, #000000);
+  
+    position: relative;
+  
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  /* 🔥 smooth glow line */
+  .footer::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 0;
+    width: 100%;
+  
+    height: 4px;
+    background: linear-gradient(to top, rgba(255, 0, 0, 0.4), transparent);
+  }
+  
+  /* 🔥 heading glow */
+  .footer h2 {
+    color: red;
+    letter-spacing: 4px;
+  }
+  
+  /* 🔥 copyright */
+  .footer p {
+    color: #aaa;
+    margin-top: 8px;
+  }
+  
+  .footer:hover {
+    text-shadow: 0 0 10px red, 0 0 25px red, 0 0 40px red;
+    box-shadow: 0 -10px 40px rgba(255, 0, 0, 0.9);
+    transition: 0.3s;
+  }
+  
