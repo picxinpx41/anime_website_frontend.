@@ -1,0 +1,261 @@
+.search-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 80px;
+}
+
+.search-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(12px);
+  animation: fadeIn 0.25s ease;
+}
+
+.search-loading {
+  padding: 40px;
+  text-align: center;
+  color: #c7c7c7;
+  font-size: 1rem;
+}
+
+.search-rating {
+  display: inline-block;
+  width: fit-content;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 45, 85, 0.15);
+  color: #ffb347;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.search-window {
+  position: relative;
+  width: min(900px, 92%);
+  max-height: 82vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: rgba(20, 20, 26, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 22px;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.55);
+  animation: pop 0.28s ease;
+  z-index: 2;
+}
+
+.search-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.search-input-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 0 18px;
+}
+
+.search-input-wrapper svg {
+  color: #9d9d9d;
+  font-size: 18px;
+}
+
+.search-input-wrapper input {
+  flex: 1;
+  height: 54px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #fff;
+  font-size: 16px;
+}
+
+.search-input-wrapper input::placeholder {
+  color: #7b7b7b;
+}
+
+.search-close {
+  width: 46px;
+  height: 46px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  color: white;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.search-close:hover {
+  background: #ff2d55;
+  transform: rotate(90deg);
+}
+
+.search-section {
+  padding: 24px;
+}
+
+.search-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  margin-bottom: 12px;
+}
+
+.search-section p {
+  color: #b8b8b8;
+  line-height: 1.7;
+}
+
+.search-results {
+  overflow-y: auto;
+  padding: 18px;
+}
+
+.search-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 14px;
+  padding: 14px;
+  border: none;
+  border-radius: 18px;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.search-card:hover {
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateX(6px);
+}
+
+.search-poster {
+  width: 70px;
+  height: 100px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #252525;
+  flex-shrink: 0;
+}
+
+.search-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.poster-placeholder {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #ff2d55, #ff7a4d);
+  color: white;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.search-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+
+.search-meta h4 {
+  margin: 0;
+  font-size: 18px;
+  color: white;
+}
+
+.search-meta span {
+  color: #cfcfcf;
+}
+
+.search-meta small {
+  color: #909090;
+}
+
+.search-empty {
+  padding: 80px 20px;
+  text-align: center;
+  color: #aaa;
+}
+
+.search-empty svg {
+  margin-bottom: 20px;
+  color: #ff2d55;
+}
+
+.search-empty h3 {
+  color: white;
+  margin-bottom: 10px;
+}
+
+.search-results::-webkit-scrollbar {
+  width: 8px;
+}
+
+.search-results::-webkit-scrollbar-thumb {
+  background: #ff2d55;
+  border-radius: 50px;
+}
+
+.search-results::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .search-window {
+    width: 96%;
+  }
+
+  .search-card {
+    gap: 14px;
+  }
+
+  .search-poster {
+    width: 56px;
+    height: 82px;
+  }
+
+  .search-meta h4 {
+    font-size: 16px;
+  }
+}
